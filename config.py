@@ -13,7 +13,7 @@ OUTPUTS_NEO4J_DIR = OUTPUTS_DIR / "Neo4j"
 OUTPUTS_REDIS_DIR = OUTPUTS_DIR / "Redis"
 OUTPUTS_MONGODB_DIR = OUTPUTS_DIR / "MongoDB"
 EXPORTS_DIR = OUTPUTS_DIR                                            # alias rétrocompatible
-REPORTS_DIR = ROOT / "reports"
+REPORTS_DIR = OUTPUTS_MONGODB_DIR
 
 # MongoDB (valeurs par defaut = celles du docker-compose.yml)
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
