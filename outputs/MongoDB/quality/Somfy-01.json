@@ -1,0 +1,65 @@
+{
+  "scenario": "Somfy-01",
+  "rows_in": 130,
+  "rows_out": 130,
+  "rows_dropped": 0,
+  "dropped_by_reason": {
+    "missing_uid": 0,
+    "bad_timestamp": 0,
+    "bad_ip": 0,
+    "bad_port": 0,
+    "negative_value": 0,
+    "duplicate": 0
+  },
+  "label_counts": {
+    "Benign": 130
+  },
+  "detailed_label_counts": {
+    "Benign": 130
+  },
+  "imbalance_ratio_majority_minority": null,
+  "proto_counts": {
+    "udp": 71,
+    "icmp": 49,
+    "tcp": 10
+  },
+  "missing_pct_by_column": {
+    "flow_id": 0.0,
+    "scenario": 0.0,
+    "source_file": 0.0,
+    "raw_row": 0.0,
+    "ts": 0.0,
+    "ts_dt": 0.0,
+    "ts_minute": 0.0,
+    "uid": 0.0,
+    "id_orig_h": 0.0,
+    "id_orig_p": 0.0,
+    "id_resp_h": 0.0,
+    "id_resp_p": 0.0,
+    "proto": 0.0,
+    "service": 46.15,
+    "duration": 0.0,
+    "orig_bytes": 0.0,
+    "resp_bytes": 0.0,
+    "conn_state": 0.0,
+    "local_orig": 100.0,
+    "local_resp": 100.0,
+    "missed_bytes": 0.0,
+    "history": 37.69,
+    "orig_pkts": 0.0,
+    "orig_ip_bytes": 0.0,
+    "resp_pkts": 0.0,
+    "resp_ip_bytes": 0.0,
+    "tunnel_parents": 100.0,
+    "label": 0.0,
+    "detailed_label": 0.0,
+    "is_malicious": 0.0,
+    "total_bytes": 0.0,
+    "total_pkts": 0.0
+  },
+  "ts_min": 1562159819.172195,
+  "ts_max": 1562164798.255806,
+  "warnings": [
+    "only one class in this scenario (no benign or no malicious)"
+  ]
+}

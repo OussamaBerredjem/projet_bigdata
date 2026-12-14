@@ -1,0 +1,210 @@
+{
+  "query": "conn_state_by_label",
+  "description": "etat de connexion Zeek x label (S0 = pas de reponse, typique des scans)",
+  "seconds": 857.3732,
+  "pipeline": [
+    {
+      "$group": {
+        "_id": {
+          "conn_state": "$conn_state",
+          "label": "$label"
+        },
+        "flows": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$sort": {
+        "flows": -1
+      }
+    },
+    {
+      "$limit": 30
+    }
+  ],
+  "result": [
+    {
+      "_id": {
+        "conn_state": "S0",
+        "label": "Malicious"
+      },
+      "flows": 288622490
+    },
+    {
+      "_id": {
+        "conn_state": "S0",
+        "label": "Benign"
+      },
+      "flows": 30731714
+    },
+    {
+      "_id": {
+        "conn_state": "OTH",
+        "label": "Malicious"
+      },
+      "flows": 3658240
+    },
+    {
+      "_id": {
+        "conn_state": "RSTOS0",
+        "label": "Malicious"
+      },
+      "flows": 2119515
+    },
+    {
+      "_id": {
+        "conn_state": "OTH",
+        "label": "Benign"
+      },
+      "flows": 56916
+    },
+    {
+      "_id": {
+        "conn_state": "SF",
+        "label": "Benign"
+      },
+      "flows": 36130
+    },
+    {
+      "_id": {
+        "conn_state": "REJ",
+        "label": "Malicious"
+      },
+      "flows": 28420
+    },
+    {
+      "_id": {
+        "conn_state": "REJ",
+        "label": "Benign"
+      },
+      "flows": 23089
+    },
+    {
+      "_id": {
+        "conn_state": "SF",
+        "label": "Malicious"
+      },
+      "flows": 16151
+    },
+    {
+      "_id": {
+        "conn_state": "RSTOS0",
+        "label": "Benign"
+      },
+      "flows": 6532
+    },
+    {
+      "_id": {
+        "conn_state": "RSTO",
+        "label": "Benign"
+      },
+      "flows": 3044
+    },
+    {
+      "_id": {
+        "conn_state": "RSTR",
+        "label": "Malicious"
+      },
+      "flows": 1761
+    },
+    {
+      "_id": {
+        "conn_state": "S3",
+        "label": "Malicious"
+      },
+      "flows": 1585
+    },
+    {
+      "_id": {
+        "conn_state": "RSTRH",
+        "label": "Benign"
+      },
+      "flows": 1296
+    },
+    {
+      "_id": {
+        "conn_state": "S3",
+        "label": "Benign"
+      },
+      "flows": 900
+    },
+    {
+      "_id": {
+        "conn_state": "RSTO",
+        "label": "Malicious"
+      },
+      "flows": 668
+    },
+    {
+      "_id": {
+        "conn_state": "RSTR",
+        "label": "Benign"
+      },
+      "flows": 521
+    },
+    {
+      "_id": {
+        "conn_state": "SH",
+        "label": "Malicious"
+      },
+      "flows": 198
+    },
+    {
+      "_id": {
+        "conn_state": "S2",
+        "label": "Benign"
+      },
+      "flows": 189
+    },
+    {
+      "_id": {
+        "conn_state": "SH",
+        "label": "Benign"
+      },
+      "flows": 182
+    },
+    {
+      "_id": {
+        "conn_state": "S1",
+        "label": "Benign"
+      },
+      "flows": 117
+    },
+    {
+      "_id": {
+        "conn_state": "S1",
+        "label": "Malicious"
+      },
+      "flows": 103
+    },
+    {
+      "_id": {
+        "conn_state": "S2",
+        "label": "Malicious"
+      },
+      "flows": 78
+    },
+    {
+      "_id": {
+        "conn_state": "SHR",
+        "label": "Benign"
+      },
+      "flows": 61
+    },
+    {
+      "_id": {
+        "conn_state": "RSTRH",
+        "label": "Malicious"
+      },
+      "flows": 45
+    },
+    {
+      "_id": {
+        "conn_state": "SHR",
+        "label": "Malicious"
+      },
+      "flows": 1
+    }
+  ]
+}

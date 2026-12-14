@@ -1,0 +1,91 @@
+{
+  "query": "top_talkers",
+  "description": "top 10 des IP sources qui envoient le plus de flux",
+  "seconds": 1096.2348,
+  "pipeline": [
+    {
+      "$group": {
+        "_id": "$id_orig_h",
+        "flows": {
+          "$sum": 1
+        },
+        "bytes": {
+          "$sum": "$total_bytes"
+        },
+        "malicious": {
+          "$sum": "$is_malicious"
+        }
+      }
+    },
+    {
+      "$sort": {
+        "flows": -1
+      }
+    },
+    {
+      "$limit": 10
+    }
+  ],
+  "result": [
+    {
+      "_id": "192.168.1.198",
+      "flows": 80965996,
+      "bytes": 4025752472,
+      "malicious": 60389309
+    },
+    {
+      "_id": "192.168.1.197",
+      "flows": 74229331,
+      "bytes": 3766425016,
+      "malicious": 72853390
+    },
+    {
+      "_id": "192.168.1.194",
+      "flows": 73567464,
+      "bytes": 2961286925,
+      "malicious": 73561643
+    },
+    {
+      "_id": "192.168.100.111",
+      "flows": 61021705,
+      "bytes": 4639328286,
+      "malicious": 60984162
+    },
+    {
+      "_id": "192.168.100.108",
+      "flows": 11381812,
+      "bytes": 487977462,
+      "malicious": 11378759
+    },
+    {
+      "_id": "192.168.1.196",
+      "flows": 10446132,
+      "bytes": 2016332764,
+      "malicious": 2185398
+    },
+    {
+      "_id": "192.168.1.193",
+      "flows": 5408909,
+      "bytes": 655239004,
+      "malicious": 5406895
+    },
+    {
+      "_id": "192.168.1.195",
+      "flows": 3602157,
+      "bytes": 9781690491,
+      "malicious": 3599734
+    },
+    {
+      "_id": "192.168.1.200",
+      "flows": 3392003,
+      "bytes": 815200104,
+      "malicious": 3390604
+    },
+    {
+      "_id": "192.168.100.103",
+      "flows": 994268,
+      "bytes": 91338816,
+      "malicious": 539489
+    }
+  ]
+}

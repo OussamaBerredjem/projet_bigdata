@@ -1,0 +1,70 @@
+{
+  "query": "top_malicious_ports",
+  "description": "top 10 des ports destination utilisés par les flux malicious",
+  "seconds": 1217.2336,
+  "pipeline": [
+    {
+      "$match": {
+        "label": "Malicious"
+      }
+    },
+    {
+      "$group": {
+        "_id": "$id_resp_p",
+        "flows": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$sort": {
+        "flows": -1
+      }
+    },
+    {
+      "$limit": 10
+    }
+  ],
+  "result": [
+    {
+      "_id": 22,
+      "flows": 73753915
+    },
+    {
+      "_id": 52869,
+      "flows": 65175320
+    },
+    {
+      "_id": 37215,
+      "flows": 60990711
+    },
+    {
+      "_id": 8081,
+      "flows": 32670081
+    },
+    {
+      "_id": 80,
+      "flows": 25696975
+    },
+    {
+      "_id": 23,
+      "flows": 25216598
+    },
+    {
+      "_id": 62336,
+      "flows": 3578391
+    },
+    {
+      "_id": 81,
+      "flows": 2571979
+    },
+    {
+      "_id": 2323,
+      "flows": 2097087
+    },
+    {
+      "_id": 8080,
+      "flows": 1500652
+    }
+  ]
+}

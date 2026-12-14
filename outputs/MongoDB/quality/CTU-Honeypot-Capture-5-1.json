@@ -1,0 +1,65 @@
+{
+  "scenario": "CTU-Honeypot-Capture-5-1",
+  "rows_in": 1374,
+  "rows_out": 1374,
+  "rows_dropped": 0,
+  "dropped_by_reason": {
+    "missing_uid": 0,
+    "bad_timestamp": 0,
+    "bad_ip": 0,
+    "bad_port": 0,
+    "negative_value": 0,
+    "duplicate": 0
+  },
+  "label_counts": {
+    "Benign": 1374
+  },
+  "detailed_label_counts": {
+    "Benign": 1374
+  },
+  "imbalance_ratio_majority_minority": null,
+  "proto_counts": {
+    "udp": 806,
+    "tcp": 482,
+    "icmp": 86
+  },
+  "missing_pct_by_column": {
+    "flow_id": 0.0,
+    "scenario": 0.0,
+    "source_file": 0.0,
+    "raw_row": 0.0,
+    "ts": 0.0,
+    "ts_dt": 0.0,
+    "ts_minute": 0.0,
+    "uid": 0.0,
+    "id_orig_h": 0.0,
+    "id_orig_p": 0.0,
+    "id_resp_h": 0.0,
+    "id_resp_p": 0.0,
+    "proto": 0.0,
+    "service": 33.04,
+    "duration": 21.69,
+    "orig_bytes": 21.69,
+    "resp_bytes": 21.69,
+    "conn_state": 0.0,
+    "local_orig": 100.0,
+    "local_resp": 100.0,
+    "missed_bytes": 0.0,
+    "history": 6.26,
+    "orig_pkts": 0.0,
+    "orig_ip_bytes": 0.0,
+    "resp_pkts": 0.0,
+    "resp_ip_bytes": 0.0,
+    "tunnel_parents": 100.0,
+    "label": 0.0,
+    "detailed_label": 0.0,
+    "is_malicious": 0.0,
+    "total_bytes": 0.0,
+    "total_pkts": 0.0
+  },
+  "ts_min": 1537522822.96553,
+  "ts_max": 1537542573.267978,
+  "warnings": [
+    "only one class in this scenario (no benign or no malicious)"
+  ]
+}

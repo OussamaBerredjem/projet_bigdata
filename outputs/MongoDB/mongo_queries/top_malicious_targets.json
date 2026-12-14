@@ -1,0 +1,91 @@
+{
+  "query": "top_malicious_targets",
+  "description": "top 10 des destinations (IP) les plus contactees par des flux malicious",
+  "seconds": 4677.3855,
+  "pipeline": [
+    {
+      "$match": {
+        "label": "Malicious"
+      }
+    },
+    {
+      "$group": {
+        "_id": "$id_resp_h",
+        "flows": {
+          "$sum": 1
+        },
+        "sources": {
+          "$addToSet": "$id_orig_h"
+        }
+      }
+    },
+    {
+      "$project": {
+        "flows": 1,
+        "distinct_sources": {
+          "$size": "$sources"
+        }
+      }
+    },
+    {
+      "$sort": {
+        "flows": -1
+      }
+    },
+    {
+      "$limit": 10
+    }
+  ],
+  "result": [
+    {
+      "_id": "162.248.88.215",
+      "flows": 3578393,
+      "distinct_sources": 2
+    },
+    {
+      "_id": "54.39.87.104",
+      "flows": 1008351,
+      "distinct_sources": 1
+    },
+    {
+      "_id": "209.97.190.136",
+      "flows": 908544,
+      "distinct_sources": 1
+    },
+    {
+      "_id": "216.18.168.16",
+      "flows": 268405,
+      "distinct_sources": 1
+    },
+    {
+      "_id": "96.244.2.114",
+      "flows": 65803,
+      "distinct_sources": 1
+    },
+    {
+      "_id": "64.237.233.111",
+      "flows": 39584,
+      "distinct_sources": 1
+    },
+    {
+      "_id": "200.168.87.203",
+      "flows": 23295,
+      "distinct_sources": 1
+    },
+    {
+      "_id": "185.130.215.13",
+      "flows": 21466,
+      "distinct_sources": 2
+    },
+    {
+      "_id": "123.59.209.185",
+      "flows": 14261,
+      "distinct_sources": 2
+    },
+    {
+      "_id": "176.32.33.171",
+      "flows": 12112,
+      "distinct_sources": 2
+    }
+  ]
+}

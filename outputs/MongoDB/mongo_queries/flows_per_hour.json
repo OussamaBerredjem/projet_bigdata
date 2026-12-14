@@ -1,0 +1,3533 @@
+{
+  "query": "flows_per_hour",
+  "description": "nombre de flux par heure et par label (série temporelle)",
+  "seconds": 1148.9863,
+  "pipeline": [
+    {
+      "$group": {
+        "_id": {
+          "hour": {
+            "$dateToString": {
+              "format": "%Y-%m-%d %H:00",
+              "date": "$ts_dt"
+            }
+          },
+          "label": "$label"
+        },
+        "flows": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$sort": {
+        "_id.hour": 1
+      }
+    },
+    {
+      "$limit": 500
+    }
+  ],
+  "result": [
+    {
+      "_id": {
+        "hour": "2018-05-09 15:00",
+        "label": "Benign"
+      },
+      "flows": 2197
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 15:00",
+        "label": "Malicious"
+      },
+      "flows": 2623
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 16:00",
+        "label": "Malicious"
+      },
+      "flows": 5420
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 16:00",
+        "label": "Benign"
+      },
+      "flows": 4346
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 17:00",
+        "label": "Benign"
+      },
+      "flows": 4329
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 17:00",
+        "label": "Malicious"
+      },
+      "flows": 5402
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 18:00",
+        "label": "Benign"
+      },
+      "flows": 4326
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 18:00",
+        "label": "Malicious"
+      },
+      "flows": 5557
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 19:00",
+        "label": "Benign"
+      },
+      "flows": 4324
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 19:00",
+        "label": "Malicious"
+      },
+      "flows": 5431
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 20:00",
+        "label": "Malicious"
+      },
+      "flows": 5507
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 20:00",
+        "label": "Benign"
+      },
+      "flows": 4298
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 21:00",
+        "label": "Benign"
+      },
+      "flows": 4310
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 21:00",
+        "label": "Malicious"
+      },
+      "flows": 5125
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 22:00",
+        "label": "Benign"
+      },
+      "flows": 4408
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 22:00",
+        "label": "Malicious"
+      },
+      "flows": 5130
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 23:00",
+        "label": "Benign"
+      },
+      "flows": 4296
+    },
+    {
+      "_id": {
+        "hour": "2018-05-09 23:00",
+        "label": "Malicious"
+      },
+      "flows": 5094
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 00:00",
+        "label": "Benign"
+      },
+      "flows": 4329
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 00:00",
+        "label": "Malicious"
+      },
+      "flows": 5238
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 01:00",
+        "label": "Malicious"
+      },
+      "flows": 5053
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 01:00",
+        "label": "Benign"
+      },
+      "flows": 4322
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 02:00",
+        "label": "Malicious"
+      },
+      "flows": 5212
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 02:00",
+        "label": "Benign"
+      },
+      "flows": 4291
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 03:00",
+        "label": "Malicious"
+      },
+      "flows": 5153
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 03:00",
+        "label": "Benign"
+      },
+      "flows": 4416
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 04:00",
+        "label": "Benign"
+      },
+      "flows": 4299
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 04:00",
+        "label": "Malicious"
+      },
+      "flows": 5041
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 05:00",
+        "label": "Malicious"
+      },
+      "flows": 4924
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 05:00",
+        "label": "Benign"
+      },
+      "flows": 4357
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 06:00",
+        "label": "Benign"
+      },
+      "flows": 4365
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 06:00",
+        "label": "Malicious"
+      },
+      "flows": 5076
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 07:00",
+        "label": "Benign"
+      },
+      "flows": 4356
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 07:00",
+        "label": "Malicious"
+      },
+      "flows": 5191
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 08:00",
+        "label": "Benign"
+      },
+      "flows": 4412
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 08:00",
+        "label": "Malicious"
+      },
+      "flows": 5112
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 09:00",
+        "label": "Malicious"
+      },
+      "flows": 5101
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 09:00",
+        "label": "Benign"
+      },
+      "flows": 4349
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 10:00",
+        "label": "Benign"
+      },
+      "flows": 4330
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 10:00",
+        "label": "Malicious"
+      },
+      "flows": 5128
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 11:00",
+        "label": "Benign"
+      },
+      "flows": 4384
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 11:00",
+        "label": "Malicious"
+      },
+      "flows": 5021
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 12:00",
+        "label": "Malicious"
+      },
+      "flows": 5042
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 12:00",
+        "label": "Benign"
+      },
+      "flows": 4359
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 13:00",
+        "label": "Benign"
+      },
+      "flows": 4266
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 13:00",
+        "label": "Malicious"
+      },
+      "flows": 5225
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 14:00",
+        "label": "Malicious"
+      },
+      "flows": 5212
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 14:00",
+        "label": "Benign"
+      },
+      "flows": 4322
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 15:00",
+        "label": "Benign"
+      },
+      "flows": 4430
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 15:00",
+        "label": "Malicious"
+      },
+      "flows": 5184
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 16:00",
+        "label": "Benign"
+      },
+      "flows": 4408
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 16:00",
+        "label": "Malicious"
+      },
+      "flows": 5084
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 17:00",
+        "label": "Malicious"
+      },
+      "flows": 5072
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 17:00",
+        "label": "Benign"
+      },
+      "flows": 4356
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 18:00",
+        "label": "Benign"
+      },
+      "flows": 4309
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 18:00",
+        "label": "Malicious"
+      },
+      "flows": 5076
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 19:00",
+        "label": "Malicious"
+      },
+      "flows": 5088
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 19:00",
+        "label": "Benign"
+      },
+      "flows": 4317
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 20:00",
+        "label": "Malicious"
+      },
+      "flows": 5043
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 20:00",
+        "label": "Benign"
+      },
+      "flows": 4243
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 21:00",
+        "label": "Benign"
+      },
+      "flows": 4334
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 21:00",
+        "label": "Malicious"
+      },
+      "flows": 5363
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 22:00",
+        "label": "Malicious"
+      },
+      "flows": 5030
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 22:00",
+        "label": "Benign"
+      },
+      "flows": 4334
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 23:00",
+        "label": "Malicious"
+      },
+      "flows": 5098
+    },
+    {
+      "_id": {
+        "hour": "2018-05-10 23:00",
+        "label": "Benign"
+      },
+      "flows": 4226
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 00:00",
+        "label": "Malicious"
+      },
+      "flows": 5166
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 00:00",
+        "label": "Benign"
+      },
+      "flows": 4335
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 01:00",
+        "label": "Malicious"
+      },
+      "flows": 5046
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 01:00",
+        "label": "Benign"
+      },
+      "flows": 4236
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 02:00",
+        "label": "Benign"
+      },
+      "flows": 4378
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 02:00",
+        "label": "Malicious"
+      },
+      "flows": 5053
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 03:00",
+        "label": "Malicious"
+      },
+      "flows": 5080
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 03:00",
+        "label": "Benign"
+      },
+      "flows": 4283
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 04:00",
+        "label": "Malicious"
+      },
+      "flows": 5130
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 04:00",
+        "label": "Benign"
+      },
+      "flows": 4310
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 05:00",
+        "label": "Benign"
+      },
+      "flows": 4285
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 05:00",
+        "label": "Malicious"
+      },
+      "flows": 5115
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 06:00",
+        "label": "Benign"
+      },
+      "flows": 4262
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 06:00",
+        "label": "Malicious"
+      },
+      "flows": 5086
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 07:00",
+        "label": "Malicious"
+      },
+      "flows": 5383
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 07:00",
+        "label": "Benign"
+      },
+      "flows": 4340
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 08:00",
+        "label": "Benign"
+      },
+      "flows": 4350
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 08:00",
+        "label": "Malicious"
+      },
+      "flows": 5143
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 09:00",
+        "label": "Malicious"
+      },
+      "flows": 5218
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 09:00",
+        "label": "Benign"
+      },
+      "flows": 4289
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 10:00",
+        "label": "Malicious"
+      },
+      "flows": 5279
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 10:00",
+        "label": "Benign"
+      },
+      "flows": 4305
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 11:00",
+        "label": "Malicious"
+      },
+      "flows": 5126
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 11:00",
+        "label": "Benign"
+      },
+      "flows": 4328
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 12:00",
+        "label": "Benign"
+      },
+      "flows": 4334
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 12:00",
+        "label": "Malicious"
+      },
+      "flows": 5069
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 13:00",
+        "label": "Benign"
+      },
+      "flows": 4350
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 13:00",
+        "label": "Malicious"
+      },
+      "flows": 5153
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 14:00",
+        "label": "Malicious"
+      },
+      "flows": 5106
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 14:00",
+        "label": "Benign"
+      },
+      "flows": 4460
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 15:00",
+        "label": "Benign"
+      },
+      "flows": 4296
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 15:00",
+        "label": "Malicious"
+      },
+      "flows": 5132
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 16:00",
+        "label": "Malicious"
+      },
+      "flows": 5040
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 16:00",
+        "label": "Benign"
+      },
+      "flows": 4252
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 17:00",
+        "label": "Benign"
+      },
+      "flows": 4442
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 17:00",
+        "label": "Malicious"
+      },
+      "flows": 5172
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 18:00",
+        "label": "Malicious"
+      },
+      "flows": 5037
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 18:00",
+        "label": "Benign"
+      },
+      "flows": 4344
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 19:00",
+        "label": "Malicious"
+      },
+      "flows": 5091
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 19:00",
+        "label": "Benign"
+      },
+      "flows": 4343
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 20:00",
+        "label": "Benign"
+      },
+      "flows": 4270
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 20:00",
+        "label": "Malicious"
+      },
+      "flows": 5154
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 21:00",
+        "label": "Malicious"
+      },
+      "flows": 5050
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 21:00",
+        "label": "Benign"
+      },
+      "flows": 4237
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 22:00",
+        "label": "Malicious"
+      },
+      "flows": 5219
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 22:00",
+        "label": "Benign"
+      },
+      "flows": 4231
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 23:00",
+        "label": "Malicious"
+      },
+      "flows": 5325
+    },
+    {
+      "_id": {
+        "hour": "2018-05-11 23:00",
+        "label": "Benign"
+      },
+      "flows": 4251
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 00:00",
+        "label": "Malicious"
+      },
+      "flows": 5276
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 00:00",
+        "label": "Benign"
+      },
+      "flows": 4266
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 01:00",
+        "label": "Malicious"
+      },
+      "flows": 4882
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 01:00",
+        "label": "Benign"
+      },
+      "flows": 4260
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 02:00",
+        "label": "Malicious"
+      },
+      "flows": 4919
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 02:00",
+        "label": "Benign"
+      },
+      "flows": 4250
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 03:00",
+        "label": "Benign"
+      },
+      "flows": 4280
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 03:00",
+        "label": "Malicious"
+      },
+      "flows": 4757
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 04:00",
+        "label": "Benign"
+      },
+      "flows": 4253
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 04:00",
+        "label": "Malicious"
+      },
+      "flows": 4900
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 05:00",
+        "label": "Benign"
+      },
+      "flows": 4245
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 05:00",
+        "label": "Malicious"
+      },
+      "flows": 4797
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 06:00",
+        "label": "Malicious"
+      },
+      "flows": 4778
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 06:00",
+        "label": "Benign"
+      },
+      "flows": 4243
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 07:00",
+        "label": "Malicious"
+      },
+      "flows": 4783
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 07:00",
+        "label": "Benign"
+      },
+      "flows": 4418
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 08:00",
+        "label": "Malicious"
+      },
+      "flows": 4731
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 08:00",
+        "label": "Benign"
+      },
+      "flows": 4341
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 09:00",
+        "label": "Benign"
+      },
+      "flows": 4131
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 09:00",
+        "label": "Malicious"
+      },
+      "flows": 4982
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 10:00",
+        "label": "Benign"
+      },
+      "flows": 4130
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 10:00",
+        "label": "Malicious"
+      },
+      "flows": 4749
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 11:00",
+        "label": "Malicious"
+      },
+      "flows": 4453
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 11:00",
+        "label": "Benign"
+      },
+      "flows": 4159
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 12:00",
+        "label": "Malicious"
+      },
+      "flows": 4415
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 12:00",
+        "label": "Benign"
+      },
+      "flows": 4203
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 13:00",
+        "label": "Benign"
+      },
+      "flows": 4172
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 13:00",
+        "label": "Malicious"
+      },
+      "flows": 4434
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 14:00",
+        "label": "Benign"
+      },
+      "flows": 4109
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 14:00",
+        "label": "Malicious"
+      },
+      "flows": 4463
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 15:00",
+        "label": "Malicious"
+      },
+      "flows": 4439
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 15:00",
+        "label": "Benign"
+      },
+      "flows": 4148
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 16:00",
+        "label": "Benign"
+      },
+      "flows": 4134
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 16:00",
+        "label": "Malicious"
+      },
+      "flows": 4422
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 17:00",
+        "label": "Malicious"
+      },
+      "flows": 4381
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 17:00",
+        "label": "Benign"
+      },
+      "flows": 3984
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 18:00",
+        "label": "Benign"
+      },
+      "flows": 4027
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 18:00",
+        "label": "Malicious"
+      },
+      "flows": 4328
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 19:00",
+        "label": "Malicious"
+      },
+      "flows": 4339
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 19:00",
+        "label": "Benign"
+      },
+      "flows": 4014
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 20:00",
+        "label": "Malicious"
+      },
+      "flows": 4318
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 20:00",
+        "label": "Benign"
+      },
+      "flows": 4026
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 21:00",
+        "label": "Benign"
+      },
+      "flows": 3980
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 21:00",
+        "label": "Malicious"
+      },
+      "flows": 4373
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 22:00",
+        "label": "Malicious"
+      },
+      "flows": 4424
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 22:00",
+        "label": "Benign"
+      },
+      "flows": 3951
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 23:00",
+        "label": "Benign"
+      },
+      "flows": 3998
+    },
+    {
+      "_id": {
+        "hour": "2018-05-12 23:00",
+        "label": "Malicious"
+      },
+      "flows": 4356
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 00:00",
+        "label": "Benign"
+      },
+      "flows": 3944
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 00:00",
+        "label": "Malicious"
+      },
+      "flows": 4408
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 01:00",
+        "label": "Benign"
+      },
+      "flows": 3974
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 01:00",
+        "label": "Malicious"
+      },
+      "flows": 4382
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 02:00",
+        "label": "Malicious"
+      },
+      "flows": 4392
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 02:00",
+        "label": "Benign"
+      },
+      "flows": 3962
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 03:00",
+        "label": "Malicious"
+      },
+      "flows": 4328
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 03:00",
+        "label": "Benign"
+      },
+      "flows": 4023
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 04:00",
+        "label": "Benign"
+      },
+      "flows": 4015
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 04:00",
+        "label": "Malicious"
+      },
+      "flows": 4343
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 05:00",
+        "label": "Benign"
+      },
+      "flows": 3996
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 05:00",
+        "label": "Malicious"
+      },
+      "flows": 4367
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 06:00",
+        "label": "Malicious"
+      },
+      "flows": 4351
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 06:00",
+        "label": "Benign"
+      },
+      "flows": 3999
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 07:00",
+        "label": "Malicious"
+      },
+      "flows": 4345
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 07:00",
+        "label": "Benign"
+      },
+      "flows": 4019
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 08:00",
+        "label": "Malicious"
+      },
+      "flows": 4442
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 08:00",
+        "label": "Benign"
+      },
+      "flows": 3913
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 09:00",
+        "label": "Malicious"
+      },
+      "flows": 4386
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 09:00",
+        "label": "Benign"
+      },
+      "flows": 3978
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 10:00",
+        "label": "Malicious"
+      },
+      "flows": 4344
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 10:00",
+        "label": "Benign"
+      },
+      "flows": 4003
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 11:00",
+        "label": "Malicious"
+      },
+      "flows": 4396
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 11:00",
+        "label": "Benign"
+      },
+      "flows": 3962
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 12:00",
+        "label": "Benign"
+      },
+      "flows": 3950
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 12:00",
+        "label": "Malicious"
+      },
+      "flows": 4389
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 13:00",
+        "label": "Malicious"
+      },
+      "flows": 4385
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 13:00",
+        "label": "Benign"
+      },
+      "flows": 3961
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 14:00",
+        "label": "Malicious"
+      },
+      "flows": 4361
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 14:00",
+        "label": "Benign"
+      },
+      "flows": 4000
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 15:00",
+        "label": "Benign"
+      },
+      "flows": 3980
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 15:00",
+        "label": "Malicious"
+      },
+      "flows": 4380
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 16:00",
+        "label": "Malicious"
+      },
+      "flows": 4387
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 16:00",
+        "label": "Benign"
+      },
+      "flows": 3976
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 17:00",
+        "label": "Benign"
+      },
+      "flows": 3992
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 17:00",
+        "label": "Malicious"
+      },
+      "flows": 4359
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 18:00",
+        "label": "Malicious"
+      },
+      "flows": 4359
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 18:00",
+        "label": "Benign"
+      },
+      "flows": 3985
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 19:00",
+        "label": "Malicious"
+      },
+      "flows": 4317
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 19:00",
+        "label": "Benign"
+      },
+      "flows": 4034
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 20:00",
+        "label": "Malicious"
+      },
+      "flows": 4366
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 20:00",
+        "label": "Benign"
+      },
+      "flows": 3994
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 21:00",
+        "label": "Benign"
+      },
+      "flows": 3969
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 21:00",
+        "label": "Malicious"
+      },
+      "flows": 4379
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 22:00",
+        "label": "Malicious"
+      },
+      "flows": 4340
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 22:00",
+        "label": "Benign"
+      },
+      "flows": 4016
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 23:00",
+        "label": "Benign"
+      },
+      "flows": 3978
+    },
+    {
+      "_id": {
+        "hour": "2018-05-13 23:00",
+        "label": "Malicious"
+      },
+      "flows": 4393
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 00:00",
+        "label": "Benign"
+      },
+      "flows": 3972
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 00:00",
+        "label": "Malicious"
+      },
+      "flows": 4373
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 01:00",
+        "label": "Benign"
+      },
+      "flows": 4002
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 01:00",
+        "label": "Malicious"
+      },
+      "flows": 4369
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 02:00",
+        "label": "Malicious"
+      },
+      "flows": 4377
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 02:00",
+        "label": "Benign"
+      },
+      "flows": 3975
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 03:00",
+        "label": "Malicious"
+      },
+      "flows": 4399
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 03:00",
+        "label": "Benign"
+      },
+      "flows": 3962
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 04:00",
+        "label": "Malicious"
+      },
+      "flows": 4381
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 04:00",
+        "label": "Benign"
+      },
+      "flows": 3969
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 05:00",
+        "label": "Malicious"
+      },
+      "flows": 4399
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 05:00",
+        "label": "Benign"
+      },
+      "flows": 3947
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 06:00",
+        "label": "Benign"
+      },
+      "flows": 4036
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 06:00",
+        "label": "Malicious"
+      },
+      "flows": 4325
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 07:00",
+        "label": "Benign"
+      },
+      "flows": 1608
+    },
+    {
+      "_id": {
+        "hour": "2018-05-14 07:00",
+        "label": "Malicious"
+      },
+      "flows": 1823
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 18:00",
+        "label": "Benign"
+      },
+      "flows": 9
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 18:00",
+        "label": "Malicious"
+      },
+      "flows": 25
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 19:00",
+        "label": "Malicious"
+      },
+      "flows": 5667
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 19:00",
+        "label": "Benign"
+      },
+      "flows": 538
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 20:00",
+        "label": "Benign"
+      },
+      "flows": 186
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 20:00",
+        "label": "Malicious"
+      },
+      "flows": 2058
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 21:00",
+        "label": "Benign"
+      },
+      "flows": 217
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 21:00",
+        "label": "Malicious"
+      },
+      "flows": 4929
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 22:00",
+        "label": "Malicious"
+      },
+      "flows": 2481
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 22:00",
+        "label": "Benign"
+      },
+      "flows": 94
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 23:00",
+        "label": "Malicious"
+      },
+      "flows": 6264
+    },
+    {
+      "_id": {
+        "hour": "2018-05-19 23:00",
+        "label": "Benign"
+      },
+      "flows": 244
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 00:00",
+        "label": "Malicious"
+      },
+      "flows": 2463
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 00:00",
+        "label": "Benign"
+      },
+      "flows": 64
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 01:00",
+        "label": "Benign"
+      },
+      "flows": 18
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 01:00",
+        "label": "Malicious"
+      },
+      "flows": 6032
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 02:00",
+        "label": "Malicious"
+      },
+      "flows": 2454
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 02:00",
+        "label": "Benign"
+      },
+      "flows": 16
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 03:00",
+        "label": "Benign"
+      },
+      "flows": 151
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 03:00",
+        "label": "Malicious"
+      },
+      "flows": 5840
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 04:00",
+        "label": "Benign"
+      },
+      "flows": 55
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 04:00",
+        "label": "Malicious"
+      },
+      "flows": 2403
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 05:00",
+        "label": "Benign"
+      },
+      "flows": 93
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 05:00",
+        "label": "Malicious"
+      },
+      "flows": 5981
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 06:00",
+        "label": "Malicious"
+      },
+      "flows": 2437
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 06:00",
+        "label": "Benign"
+      },
+      "flows": 28
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 07:00",
+        "label": "Benign"
+      },
+      "flows": 98
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 07:00",
+        "label": "Malicious"
+      },
+      "flows": 6339
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 08:00",
+        "label": "Benign"
+      },
+      "flows": 46
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 08:00",
+        "label": "Malicious"
+      },
+      "flows": 2566
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 09:00",
+        "label": "Malicious"
+      },
+      "flows": 5988
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 09:00",
+        "label": "Benign"
+      },
+      "flows": 281
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 10:00",
+        "label": "Malicious"
+      },
+      "flows": 2698
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 10:00",
+        "label": "Benign"
+      },
+      "flows": 109
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 11:00",
+        "label": "Benign"
+      },
+      "flows": 96
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 11:00",
+        "label": "Malicious"
+      },
+      "flows": 6021
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 12:00",
+        "label": "Benign"
+      },
+      "flows": 42
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 12:00",
+        "label": "Malicious"
+      },
+      "flows": 2502
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 13:00",
+        "label": "Benign"
+      },
+      "flows": 349
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 13:00",
+        "label": "Malicious"
+      },
+      "flows": 5524
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 14:00",
+        "label": "Malicious"
+      },
+      "flows": 2294
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 14:00",
+        "label": "Benign"
+      },
+      "flows": 128
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 15:00",
+        "label": "Benign"
+      },
+      "flows": 90
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 15:00",
+        "label": "Malicious"
+      },
+      "flows": 6142
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 16:00",
+        "label": "Benign"
+      },
+      "flows": 37
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 16:00",
+        "label": "Malicious"
+      },
+      "flows": 2717
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 17:00",
+        "label": "Malicious"
+      },
+      "flows": 5983
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 17:00",
+        "label": "Benign"
+      },
+      "flows": 146
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 18:00",
+        "label": "Benign"
+      },
+      "flows": 62
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 18:00",
+        "label": "Malicious"
+      },
+      "flows": 2445
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 19:00",
+        "label": "Malicious"
+      },
+      "flows": 5381
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 19:00",
+        "label": "Benign"
+      },
+      "flows": 545
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 20:00",
+        "label": "Malicious"
+      },
+      "flows": 2528
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 20:00",
+        "label": "Benign"
+      },
+      "flows": 151
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 21:00",
+        "label": "Benign"
+      },
+      "flows": 20
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 21:00",
+        "label": "Malicious"
+      },
+      "flows": 6305
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 22:00",
+        "label": "Malicious"
+      },
+      "flows": 2594
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 22:00",
+        "label": "Benign"
+      },
+      "flows": 18
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 23:00",
+        "label": "Benign"
+      },
+      "flows": 18
+    },
+    {
+      "_id": {
+        "hour": "2018-05-20 23:00",
+        "label": "Malicious"
+      },
+      "flows": 6033
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 00:00",
+        "label": "Malicious"
+      },
+      "flows": 2461
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 00:00",
+        "label": "Benign"
+      },
+      "flows": 14
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 01:00",
+        "label": "Benign"
+      },
+      "flows": 102
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 01:00",
+        "label": "Malicious"
+      },
+      "flows": 6304
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 02:00",
+        "label": "Malicious"
+      },
+      "flows": 2429
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 02:00",
+        "label": "Benign"
+      },
+      "flows": 47
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 03:00",
+        "label": "Benign"
+      },
+      "flows": 180
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 03:00",
+        "label": "Malicious"
+      },
+      "flows": 6049
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 04:00",
+        "label": "Benign"
+      },
+      "flows": 80
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 04:00",
+        "label": "Malicious"
+      },
+      "flows": 2486
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 05:00",
+        "label": "Malicious"
+      },
+      "flows": 6074
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 05:00",
+        "label": "Benign"
+      },
+      "flows": 123
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 06:00",
+        "label": "Benign"
+      },
+      "flows": 41
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 06:00",
+        "label": "Malicious"
+      },
+      "flows": 2617
+    },
+    {
+      "_id": {
+        "hour": "2018-05-21 07:00",
+        "label": "Malicious"
+      },
+      "flows": 53
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 15:00",
+        "label": "Malicious"
+      },
+      "flows": 163877
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 15:00",
+        "label": "Benign"
+      },
+      "flows": 282
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 16:00",
+        "label": "Benign"
+      },
+      "flows": 676
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 16:00",
+        "label": "Malicious"
+      },
+      "flows": 554720
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 17:00",
+        "label": "Benign"
+      },
+      "flows": 659
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 17:00",
+        "label": "Malicious"
+      },
+      "flows": 554720
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 18:00",
+        "label": "Benign"
+      },
+      "flows": 515
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 18:00",
+        "label": "Malicious"
+      },
+      "flows": 554404
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 19:00",
+        "label": "Benign"
+      },
+      "flows": 701
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 19:00",
+        "label": "Malicious"
+      },
+      "flows": 554111
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 20:00",
+        "label": "Benign"
+      },
+      "flows": 516
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 20:00",
+        "label": "Malicious"
+      },
+      "flows": 554162
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 21:00",
+        "label": "Malicious"
+      },
+      "flows": 593551
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 21:00",
+        "label": "Benign"
+      },
+      "flows": 449
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 22:00",
+        "label": "Malicious"
+      },
+      "flows": 555088
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 22:00",
+        "label": "Benign"
+      },
+      "flows": 399
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 23:00",
+        "label": "Malicious"
+      },
+      "flows": 555040
+    },
+    {
+      "_id": {
+        "hour": "2018-07-20 23:00",
+        "label": "Benign"
+      },
+      "flows": 485
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 00:00",
+        "label": "Malicious"
+      },
+      "flows": 554908
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 00:00",
+        "label": "Benign"
+      },
+      "flows": 586
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 01:00",
+        "label": "Malicious"
+      },
+      "flows": 554422
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 01:00",
+        "label": "Benign"
+      },
+      "flows": 466
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 02:00",
+        "label": "Benign"
+      },
+      "flows": 401
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 02:00",
+        "label": "Malicious"
+      },
+      "flows": 554414
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 03:00",
+        "label": "Malicious"
+      },
+      "flows": 554637
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 03:00",
+        "label": "Benign"
+      },
+      "flows": 481
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 04:00",
+        "label": "Benign"
+      },
+      "flows": 392
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 04:00",
+        "label": "Malicious"
+      },
+      "flows": 555193
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 05:00",
+        "label": "Malicious"
+      },
+      "flows": 554401
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 05:00",
+        "label": "Benign"
+      },
+      "flows": 425
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 06:00",
+        "label": "Benign"
+      },
+      "flows": 404
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 06:00",
+        "label": "Malicious"
+      },
+      "flows": 554565
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 07:00",
+        "label": "Malicious"
+      },
+      "flows": 554797
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 07:00",
+        "label": "Benign"
+      },
+      "flows": 450
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 08:00",
+        "label": "Benign"
+      },
+      "flows": 297
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 08:00",
+        "label": "Malicious"
+      },
+      "flows": 358274
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 09:00",
+        "label": "Malicious"
+      },
+      "flows": 268814
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 09:00",
+        "label": "Benign"
+      },
+      "flows": 46320
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 10:00",
+        "label": "Malicious"
+      },
+      "flows": 279324
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 10:00",
+        "label": "Benign"
+      },
+      "flows": 246
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 11:00",
+        "label": "Malicious"
+      },
+      "flows": 330185
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 11:00",
+        "label": "Benign"
+      },
+      "flows": 315
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 12:00",
+        "label": "Malicious"
+      },
+      "flows": 276870
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 12:00",
+        "label": "Benign"
+      },
+      "flows": 231
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 13:00",
+        "label": "Benign"
+      },
+      "flows": 19811
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 13:00",
+        "label": "Malicious"
+      },
+      "flows": 303630
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 14:00",
+        "label": "Benign"
+      },
+      "flows": 258
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 14:00",
+        "label": "Malicious"
+      },
+      "flows": 288995
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 15:00",
+        "label": "Benign"
+      },
+      "flows": 190
+    },
+    {
+      "_id": {
+        "hour": "2018-07-21 15:00",
+        "label": "Malicious"
+      },
+      "flows": 195657
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 08:00",
+        "label": "Benign"
+      },
+      "flows": 1
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 09:00",
+        "label": "Benign"
+      },
+      "flows": 27
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 10:00",
+        "label": "Benign"
+      },
+      "flows": 44
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 11:00",
+        "label": "Benign"
+      },
+      "flows": 44
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 12:00",
+        "label": "Benign"
+      },
+      "flows": 110
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 13:00",
+        "label": "Benign"
+      },
+      "flows": 1514
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 13:00",
+        "label": "Malicious"
+      },
+      "flows": 239289
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 14:00",
+        "label": "Malicious"
+      },
+      "flows": 408107
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 14:00",
+        "label": "Benign"
+      },
+      "flows": 1418
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 15:00",
+        "label": "Benign"
+      },
+      "flows": 1185
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 15:00",
+        "label": "Malicious"
+      },
+      "flows": 314148
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 16:00",
+        "label": "Malicious"
+      },
+      "flows": 322984
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 16:00",
+        "label": "Benign"
+      },
+      "flows": 901
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 17:00",
+        "label": "Malicious"
+      },
+      "flows": 314886
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 17:00",
+        "label": "Benign"
+      },
+      "flows": 1676
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 18:00",
+        "label": "Malicious"
+      },
+      "flows": 309095
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 18:00",
+        "label": "Benign"
+      },
+      "flows": 1755
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 19:00",
+        "label": "Malicious"
+      },
+      "flows": 315175
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 19:00",
+        "label": "Benign"
+      },
+      "flows": 468
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 20:00",
+        "label": "Benign"
+      },
+      "flows": 341
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 20:00",
+        "label": "Malicious"
+      },
+      "flows": 304952
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 21:00",
+        "label": "Benign"
+      },
+      "flows": 1058
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 21:00",
+        "label": "Malicious"
+      },
+      "flows": 319312
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 22:00",
+        "label": "Benign"
+      },
+      "flows": 2020
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 22:00",
+        "label": "Malicious"
+      },
+      "flows": 457829
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 23:00",
+        "label": "Benign"
+      },
+      "flows": 1808
+    },
+    {
+      "_id": {
+        "hour": "2018-07-25 23:00",
+        "label": "Malicious"
+      },
+      "flows": 325009
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 00:00",
+        "label": "Benign"
+      },
+      "flows": 876
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 00:00",
+        "label": "Malicious"
+      },
+      "flows": 311156
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 01:00",
+        "label": "Benign"
+      },
+      "flows": 955
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 01:00",
+        "label": "Malicious"
+      },
+      "flows": 309982
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 02:00",
+        "label": "Benign"
+      },
+      "flows": 1409
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 02:00",
+        "label": "Malicious"
+      },
+      "flows": 301516
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 03:00",
+        "label": "Benign"
+      },
+      "flows": 1332
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 03:00",
+        "label": "Malicious"
+      },
+      "flows": 307762
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 04:00",
+        "label": "Benign"
+      },
+      "flows": 747
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 04:00",
+        "label": "Malicious"
+      },
+      "flows": 299774
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 05:00",
+        "label": "Malicious"
+      },
+      "flows": 321482
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 05:00",
+        "label": "Benign"
+      },
+      "flows": 560
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 06:00",
+        "label": "Benign"
+      },
+      "flows": 568
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 06:00",
+        "label": "Malicious"
+      },
+      "flows": 288002
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 07:00",
+        "label": "Benign"
+      },
+      "flows": 1324
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 07:00",
+        "label": "Malicious"
+      },
+      "flows": 321736
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 08:00",
+        "label": "Benign"
+      },
+      "flows": 407
+    },
+    {
+      "_id": {
+        "hour": "2018-07-26 08:00",
+        "label": "Malicious"
+      },
+      "flows": 263549
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 13:00",
+        "label": "Benign"
+      },
+      "flows": 81
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 14:00",
+        "label": "Malicious"
+      },
+      "flows": 216
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 14:00",
+        "label": "Benign"
+      },
+      "flows": 76
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 15:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 15:00",
+        "label": "Benign"
+      },
+      "flows": 71
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 16:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 16:00",
+        "label": "Benign"
+      },
+      "flows": 73
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 17:00",
+        "label": "Benign"
+      },
+      "flows": 71
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 17:00",
+        "label": "Malicious"
+      },
+      "flows": 359
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 18:00",
+        "label": "Benign"
+      },
+      "flows": 135
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 18:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 19:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 19:00",
+        "label": "Benign"
+      },
+      "flows": 102
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 20:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 20:00",
+        "label": "Benign"
+      },
+      "flows": 71
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 21:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 21:00",
+        "label": "Benign"
+      },
+      "flows": 96
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 22:00",
+        "label": "Benign"
+      },
+      "flows": 114
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 22:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 23:00",
+        "label": "Malicious"
+      },
+      "flows": 359
+    },
+    {
+      "_id": {
+        "hour": "2018-07-31 23:00",
+        "label": "Benign"
+      },
+      "flows": 127
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 00:00",
+        "label": "Benign"
+      },
+      "flows": 77
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 00:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 01:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 01:00",
+        "label": "Benign"
+      },
+      "flows": 70
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 02:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 02:00",
+        "label": "Benign"
+      },
+      "flows": 73
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 03:00",
+        "label": "Benign"
+      },
+      "flows": 104
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 03:00",
+        "label": "Malicious"
+      },
+      "flows": 359
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 04:00",
+        "label": "Benign"
+      },
+      "flows": 92
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 04:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 05:00",
+        "label": "Benign"
+      },
+      "flows": 73
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 05:00",
+        "label": "Malicious"
+      },
+      "flows": 359
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 06:00",
+        "label": "Benign"
+      },
+      "flows": 101
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 06:00",
+        "label": "Malicious"
+      },
+      "flows": 359
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 07:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 07:00",
+        "label": "Benign"
+      },
+      "flows": 81
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 08:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 08:00",
+        "label": "Benign"
+      },
+      "flows": 99
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 09:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 09:00",
+        "label": "Benign"
+      },
+      "flows": 117
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 10:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 10:00",
+        "label": "Benign"
+      },
+      "flows": 87
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 11:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 11:00",
+        "label": "Benign"
+      },
+      "flows": 94
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 12:00",
+        "label": "Benign"
+      },
+      "flows": 74
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 12:00",
+        "label": "Malicious"
+      },
+      "flows": 360
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 13:00",
+        "label": "Benign"
+      },
+      "flows": 22
+    },
+    {
+      "_id": {
+        "hour": "2018-08-01 13:00",
+        "label": "Malicious"
+      },
+      "flows": 91
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 09:00",
+        "label": "Malicious"
+      },
+      "flows": 618010
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 09:00",
+        "label": "Benign"
+      },
+      "flows": 341
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 10:00",
+        "label": "Benign"
+      },
+      "flows": 1145
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 10:00",
+        "label": "Malicious"
+      },
+      "flows": 2276959
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 11:00",
+        "label": "Benign"
+      },
+      "flows": 1064
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 11:00",
+        "label": "Malicious"
+      },
+      "flows": 2277048
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 12:00",
+        "label": "Benign"
+      },
+      "flows": 968
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 12:00",
+        "label": "Malicious"
+      },
+      "flows": 2276995
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 13:00",
+        "label": "Benign"
+      },
+      "flows": 1336
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 13:00",
+        "label": "Malicious"
+      },
+      "flows": 2276928
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 14:00",
+        "label": "Benign"
+      },
+      "flows": 1347
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 14:00",
+        "label": "Malicious"
+      },
+      "flows": 2276894
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 15:00",
+        "label": "Benign"
+      },
+      "flows": 1343
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 15:00",
+        "label": "Malicious"
+      },
+      "flows": 2277045
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 16:00",
+        "label": "Benign"
+      },
+      "flows": 1422
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 16:00",
+        "label": "Malicious"
+      },
+      "flows": 2276740
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 17:00",
+        "label": "Benign"
+      },
+      "flows": 1377
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 17:00",
+        "label": "Malicious"
+      },
+      "flows": 2277016
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 18:00",
+        "label": "Benign"
+      },
+      "flows": 1376
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 18:00",
+        "label": "Malicious"
+      },
+      "flows": 2276905
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 19:00",
+        "label": "Benign"
+      },
+      "flows": 1400
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 19:00",
+        "label": "Malicious"
+      },
+      "flows": 2277156
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 20:00",
+        "label": "Benign"
+      },
+      "flows": 1356
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 20:00",
+        "label": "Malicious"
+      },
+      "flows": 2276571
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 21:00",
+        "label": "Malicious"
+      },
+      "flows": 2276862
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 21:00",
+        "label": "Benign"
+      },
+      "flows": 1366
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 22:00",
+        "label": "Malicious"
+      },
+      "flows": 2277337
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 22:00",
+        "label": "Benign"
+      },
+      "flows": 1296
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 23:00",
+        "label": "Benign"
+      },
+      "flows": 1328
+    },
+    {
+      "_id": {
+        "hour": "2018-09-06 23:00",
+        "label": "Malicious"
+      },
+      "flows": 2276672
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 00:00",
+        "label": "Benign"
+      },
+      "flows": 1427
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 00:00",
+        "label": "Malicious"
+      },
+      "flows": 2276870
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 01:00",
+        "label": "Malicious"
+      },
+      "flows": 2276720
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 01:00",
+        "label": "Benign"
+      },
+      "flows": 1380
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 02:00",
+        "label": "Malicious"
+      },
+      "flows": 2277358
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 02:00",
+        "label": "Benign"
+      },
+      "flows": 1297
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 03:00",
+        "label": "Malicious"
+      },
+      "flows": 2276880
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 03:00",
+        "label": "Benign"
+      },
+      "flows": 1346
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 04:00",
+        "label": "Benign"
+      },
+      "flows": 1338
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 04:00",
+        "label": "Malicious"
+      },
+      "flows": 2277015
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 05:00",
+        "label": "Benign"
+      },
+      "flows": 1313
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 05:00",
+        "label": "Malicious"
+      },
+      "flows": 2277692
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 06:00",
+        "label": "Malicious"
+      },
+      "flows": 2277024
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 06:00",
+        "label": "Benign"
+      },
+      "flows": 1299
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 07:00",
+        "label": "Malicious"
+      },
+      "flows": 2277498
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 07:00",
+        "label": "Benign"
+      },
+      "flows": 1320
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 08:00",
+        "label": "Benign"
+      },
+      "flows": 1308
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 08:00",
+        "label": "Malicious"
+      },
+      "flows": 2277006
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 09:00",
+        "label": "Malicious"
+      },
+      "flows": 1639216
+    },
+    {
+      "_id": {
+        "hour": "2018-09-07 09:00",
+        "label": "Benign"
+      },
+      "flows": 945
+    },
+    {
+      "_id": {
+        "hour": "2018-09-21 09:00",
+        "label": "Benign"
+      },
+      "flows": 109
+    },
+    {
+      "_id": {
+        "hour": "2018-09-21 10:00",
+        "label": "Benign"
+      },
+      "flows": 262
+    },
+    {
+      "_id": {
+        "hour": "2018-09-21 11:00",
+        "label": "Benign"
+      },
+      "flows": 286
+    },
+    {
+      "_id": {
+        "hour": "2018-09-21 12:00",
+        "label": "Benign"
+      },
+      "flows": 213
+    },
+    {
+      "_id": {
+        "hour": "2018-09-21 13:00",
+        "label": "Benign"
+      },
+      "flows": 215
+    }
+  ]
+}

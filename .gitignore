@@ -1,0 +1,22 @@
+# Data files
+data/raw/*
+data/interim/*
+data/clean/*
+data/neo4j/*
+
+# Keep .gitkeep files
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/clean/.gitkeep
+!data/neo4j/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.ven/
+ven/
+# Documentation
+/docs/

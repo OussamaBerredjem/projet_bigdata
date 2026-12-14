@@ -1,0 +1,156 @@
+{
+  "cap_per_scenario_label": 20000,
+  "max_edges_per_scenario": 100000,
+  "by_port": false,
+  "seed": 42,
+  "total_seconds": 296.8,
+  "totals": {
+    "flows_in": 325309946,
+    "edges_before_filter": 283283091,
+    "sample_rows": 665097
+  },
+  "sample_label_distribution": {
+    "Malicious": 482005,
+    "Benign": 183092
+  },
+  "per_scenario": [
+    {
+      "scenario": "CTU-Honeypot-Capture-4-1",
+      "rows_in": 452,
+      "edges": 15,
+      "sample_rows": 452
+    },
+    {
+      "scenario": "CTU-Honeypot-Capture-5-1",
+      "rows_in": 1374,
+      "edges": 172,
+      "sample_rows": 1374
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-1-1",
+      "rows_in": 1008748,
+      "edges": 612128,
+      "sample_rows": 39793
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-17-1",
+      "rows_in": 54659855,
+      "edges": 46959339,
+      "sample_rows": 87151
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-20-1",
+      "rows_in": 3209,
+      "edges": 41,
+      "sample_rows": 3209
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-21-1",
+      "rows_in": 3286,
+      "edges": 51,
+      "sample_rows": 3286
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-3-1",
+      "rows_in": 156103,
+      "edges": 65153,
+      "sample_rows": 30462
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-33-1",
+      "rows_in": 54454591,
+      "edges": 46822917,
+      "sample_rows": 65415
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-34-1",
+      "rows_in": 23145,
+      "edges": 50,
+      "sample_rows": 23145
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-35-1",
+      "rows_in": 10447787,
+      "edges": 4105283,
+      "sample_rows": 39960
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-36-1",
+      "rows_in": 13645098,
+      "edges": 13599714,
+      "sample_rows": 38396
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-39-1",
+      "rows_in": 73568981,
+      "edges": 73122789,
+      "sample_rows": 29664
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-42-1",
+      "rows_in": 4426,
+      "edges": 47,
+      "sample_rows": 4426
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-43-1",
+      "rows_in": 67321809,
+      "edges": 54981141,
+      "sample_rows": 83805
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-44-1",
+      "rows_in": 237,
+      "edges": 9,
+      "sample_rows": 237
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-48-1",
+      "rows_in": 3394338,
+      "edges": 1687565,
+      "sample_rows": 28174
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-49-1",
+      "rows_in": 5410561,
+      "edges": 4995301,
+      "sample_rows": 25528
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-52-1",
+      "rows_in": 19781378,
+      "edges": 19723542,
+      "sample_rows": 21657
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-60-1",
+      "rows_in": 3581028,
+      "edges": 34,
+      "sample_rows": 22777
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-7-1",
+      "rows_in": 11454714,
+      "edges": 11386531,
+      "sample_rows": 65674
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-8-1",
+      "rows_in": 10403,
+      "edges": 9,
+      "sample_rows": 10403
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-9-1",
+      "rows_in": 6378293,
+      "edges": 5221241,
+      "sample_rows": 39979
+    },
+    {
+      "scenario": "Somfy-01",
+      "rows_in": 130,
+      "edges": 19,
+      "sample_rows": 130
+    }
+  ]
+}

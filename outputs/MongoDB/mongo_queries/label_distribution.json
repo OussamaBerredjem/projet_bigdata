@@ -1,0 +1,30 @@
+{
+  "query": "label_distribution",
+  "description": "nombre de flux par label (benign / malicious)",
+  "seconds": 599.4548,
+  "pipeline": [
+    {
+      "$group": {
+        "_id": "$label",
+        "flows": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$sort": {
+        "flows": -1
+      }
+    }
+  ],
+  "result": [
+    {
+      "_id": "Malicious",
+      "flows": 294449255
+    },
+    {
+      "_id": "Benign",
+      "flows": 30860691
+    }
+  ]
+}

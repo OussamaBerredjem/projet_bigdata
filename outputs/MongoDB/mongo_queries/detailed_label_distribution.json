@@ -1,0 +1,86 @@
+{
+  "query": "detailed_label_distribution",
+  "description": "nombre de flux par detailed_label (type d'attaque)",
+  "seconds": 673.5644,
+  "pipeline": [
+    {
+      "$group": {
+        "_id": "$detailed_label",
+        "flows": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$sort": {
+        "flows": -1
+      }
+    }
+  ],
+  "result": [
+    {
+      "_id": "PartOfAHorizontalPortScan",
+      "flows": 213852924
+    },
+    {
+      "_id": "Okiru",
+      "flows": 60990708
+    },
+    {
+      "_id": "Benign",
+      "flows": 30860691
+    },
+    {
+      "_id": "DDoS",
+      "flows": 19538713
+    },
+    {
+      "_id": "C&C-HeartBeat",
+      "flows": 33673
+    },
+    {
+      "_id": "C&C",
+      "flows": 21995
+    },
+    {
+      "_id": "Attack",
+      "flows": 9398
+    },
+    {
+      "_id": "C&C-PartOfAHorizontalPortScan",
+      "flows": 888
+    },
+    {
+      "_id": "C&C-HeartBeat-Attack",
+      "flows": 834
+    },
+    {
+      "_id": "C&C-FileDownload",
+      "flows": 53
+    },
+    {
+      "_id": "C&C-Torii",
+      "flows": 30
+    },
+    {
+      "_id": "FileDownload",
+      "flows": 18
+    },
+    {
+      "_id": "C&C-HeartBeat-FileDownload",
+      "flows": 11
+    },
+    {
+      "_id": "PartOfAHorizontalPortScan-Attack",
+      "flows": 5
+    },
+    {
+      "_id": "Okiru-Attack",
+      "flows": 3
+    },
+    {
+      "_id": "C&C-Mirai",
+      "flows": 2
+    }
+  ]
+}

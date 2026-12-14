@@ -1,0 +1,55 @@
+# docker-compose.yml - les 3 bases du projet (MongoDB, Neo4j, Redis)
+# lancer avec:  docker compose up -d
+# arreter avec: docker compose down        (ajouter -v pour effacer les données)
+
+services:
+  mongodb:
+    image: mongo:7
+    command: ["mongod", "--wiredTigerCacheSizeGB", "2.5"]
+    container_name: iot23_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  neo4j:
+    image: neo4j:5
+    container_name: iot23_neo4j
+    ports:
+      - "7474:7474"   # interface web
+      - "7687:7687"   # bolt (pour python)
+    environment:
+      # attention: mot de passe simple, c'est seulement pour le projet (pas de production!)
+      NEO4J_AUTH: neo4j/iot23password
+      NEO4J_server_memory_heap_max__size: 1G
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p iot23password 'RETURN 1' || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: iot23_redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo_data:
+  neo4j_data:
+  redis_data:

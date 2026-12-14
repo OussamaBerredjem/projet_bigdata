@@ -1,0 +1,68 @@
+{
+  "query": "proto_by_label",
+  "description": "protocole x label",
+  "seconds": 1151.9308,
+  "pipeline": [
+    {
+      "$group": {
+        "_id": {
+          "proto": "$proto",
+          "label": "$label"
+        },
+        "flows": {
+          "$sum": 1
+        },
+        "avg_bytes": {
+          "$avg": "$total_bytes"
+        }
+      }
+    },
+    {
+      "$sort": {
+        "flows": -1
+      }
+    }
+  ],
+  "result": [
+    {
+      "_id": {
+        "proto": "tcp",
+        "label": "Malicious"
+      },
+      "flows": 294343799,
+      "avg_bytes": 55.168105009067986
+    },
+    {
+      "_id": {
+        "proto": "tcp",
+        "label": "Benign"
+      },
+      "flows": 30270846,
+      "avg_bytes": 74.75247256056207
+    },
+    {
+      "_id": {
+        "proto": "udp",
+        "label": "Benign"
+      },
+      "flows": 534950,
+      "avg_bytes": 1231.1152911487054
+    },
+    {
+      "_id": {
+        "proto": "udp",
+        "label": "Malicious"
+      },
+      "flows": 105456,
+      "avg_bytes": 116886.21484789865
+    },
+    {
+      "_id": {
+        "proto": "icmp",
+        "label": "Benign"
+      },
+      "flows": 54895,
+      "avg_bytes": 96.89416158120048
+    }
+  ]
+}

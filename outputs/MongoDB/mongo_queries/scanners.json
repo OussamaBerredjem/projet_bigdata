@@ -1,0 +1,90 @@
+{
+  "query": "scanners",
+  "description": "top 10 des IP sources qui contactent le plus de destinations differentes (scan?)",
+  "seconds": 3600.0,
+  "pipeline": [
+    {
+      "$group": {
+        "_id": {
+          "s": "$id_orig_h",
+          "d": "$id_resp_h"
+        },
+        "flows": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": "$_id.s",
+        "distinct_targets": {
+          "$sum": 1
+        },
+        "flows": {
+          "$sum": "$flows"
+        }
+      }
+    },
+    {
+      "$sort": {
+        "distinct_targets": -1
+      }
+    },
+    {
+      "$limit": 10
+    }
+  ],
+  "result": [
+    {
+      "_id": "192.168.1.194",
+      "distinct_targets": 73121331,
+      "flows": 73567464
+    },
+    {
+      "_id": "192.168.1.198",
+      "distinct_targets": 68360828,
+      "flows": 80965996
+    },
+    {
+      "_id": "192.168.1.197",
+      "distinct_targets": 66267936,
+      "flows": 74229331
+    },
+    {
+      "_id": "192.168.100.111",
+      "distinct_targets": 52094475,
+      "flows": 61021705
+    },
+    {
+      "_id": "192.168.100.108",
+      "distinct_targets": 11314396,
+      "flows": 11381812
+    },
+    {
+      "_id": "192.168.1.193",
+      "distinct_targets": 4994044,
+      "flows": 5408909
+    },
+    {
+      "_id": "192.168.1.196",
+      "distinct_targets": 4103723,
+      "flows": 10446132
+    },
+    {
+      "_id": "192.168.1.200",
+      "distinct_targets": 1685415,
+      "flows": 3392003
+    },
+    {
+      "_id": "192.168.100.103",
+      "distinct_targets": 597141,
+      "flows": 994268
+    },
+    {
+      "_id": "196.118.25.105",
+      "distinct_targets": 65726,
+      "flows": 65726
+    }
+  ],
+  "note": "executee via scanners.js dans le conteneur ($out scanners_result)"
+}

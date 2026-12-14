@@ -1,0 +1,12 @@
+{
+  "conn_state_by_label": 857.3732,
+  "detailed_label_distribution": 673.5644,
+  "flows_per_hour": 1148.9863,
+  "label_distribution": 599.4548,
+  "proto_by_label": 1151.9308,
+  "scanners": 3600.0,
+  "scenario_summary": 1199.3287,
+  "top_malicious_ports": 1217.2336,
+  "top_malicious_targets": 4677.3855,
+  "top_talkers": 1096.2348
+}
